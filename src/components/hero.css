@@ -1,0 +1,12 @@
+/* Вариант А: через селектор Shadow-компонента */
+spline-viewer::part(logo) {
+    display: none !important;
+}
+
+/* Вариант Б: если логотип встроен обычным тегом внутри контейнера */
+a[href*="spline.design"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}

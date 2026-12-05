@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+@custom-variant dark (&:where(.dark, .dark *));
+@import "tailwindcss";
+
+
+@theme {
+  --font-crusty: "Luckiest Guy", cursive;
+
+  --color-krusty-wood: #5a3a1a;
+  --color-krusty-dark: #3a1f0a;
+  --color-krusty-sand: #f5e6c8;
+  --color-krusty-cream: #fdf6e3;
+  --color-krusty-gold: #d4a017;
+  --color-krusty-red: #b91c1c;
+  --color-krusty-red-dark: #991b1b;
+  --color-krusty-ocean: #1e3a5f;
+  --color-krusty-ocean-light: #2b94bd;
+
+
+}
+
+
+.bubble {
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.25),
+    rgba(173, 216, 230, 0.15) 60%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  box-shadow: inset -4px -4px 8px rgba(255, 255, 255, 0.2),
+              0 0 12px rgba(255, 255, 255, 0.15);
+  animation-name: bubble-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(15px) scale(1);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-15px) scale(1.1);
+    opacity: 0;
+  }
+}
