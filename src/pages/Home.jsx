@@ -2,6 +2,7 @@ import React from 'react'
 import Header from '../components/Header';
 import Block from '../components/Block';
 import Bubbles from '../components/Bubbles';
+import ProductList from '../components/ProductList';
 
 export default function Home() {
     return (
@@ -20,8 +21,9 @@ export default function Home() {
 
                 <section className="w-full py-16">
                     <h2 className="font-crusty text-5xl md:text-5xl text-center text-yellow-300 drop-shadow-[3px_3px_0_#3a1f0a]">
-                        МЕНЮ
+                        MENU
                     </h2>
+                    <ProductList />
                 </section>
 
             </main>
