@@ -21,7 +21,7 @@ export default function ThemeToggle() {
         }
     }, [isDark]);
   return (
-    <button onClick={() => setIsDark(!isDark)} className='p-2 font-semibold rounded-full bg-slate-200 dark:bg-slate-500 hover:bg-slate-300 dark:hover:bg-slate-600 text-black dark:text-white transition-colors'>
+    <button onClick={() => setIsDark(!isDark)} className='p-2 font-crusty rounded-full bg-slate-200 dark:bg-slate-500 hover:bg-slate-300 dark:hover:bg-slate-600 text-black dark:text-white transition-colors'>
         {isDark ? 'light':'dark'}
     </button>
   );

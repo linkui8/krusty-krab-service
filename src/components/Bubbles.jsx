@@ -2,25 +2,50 @@ import React from 'react'
 
 export default function Bubbles() {
     const bubbles = [
-        { size: 60, left: '5%',  delay: '0s',   duration: '12s', wobble: '4s' },
-        { size: 30, left: '12%', delay: '2s',   duration: '9s',  wobble: '3s' },
-        { size: 80, left: '20%', delay: '1s',   duration: '15s', wobble: '5s' },
-        { size: 25, left: '28%', delay: '3.5s', duration: '8s',  wobble: '2.5s' },
-        { size: 50, left: '35%', delay: '0.5s', duration: '11s', wobble: '4s' },
-        { size: 35, left: '42%', delay: '4s',   duration: '10s', wobble: '3.5s' },
-        { size: 70, left: '50%', delay: '2.5s', duration: '14s', wobble: '5s' },
-        { size: 20, left: '58%', delay: '1.5s', duration: '7s',  wobble: '2s' },
-        { size: 45, left: '65%', delay: '3s',   duration: '12s', wobble: '4s' },
-        { size: 90, left: '72%', delay: '0.8s', duration: '16s', wobble: '6s' },
-        { size: 28, left: '80%', delay: '4.5s', duration: '9s',  wobble: '3s' },
-        { size: 55, left: '88%', delay: '2.2s', duration: '13s', wobble: '4.5s' },
-        { size: 38, left: '95%', delay: '1.2s', duration: '10s', wobble: '3.5s' },
-        { size: 22, left: '8%',  delay: '5s',   duration: '8s',  wobble: '2.5s' },
-        { size: 65, left: '45%', delay: '6s',   duration: '15s', wobble: '5.5s' },
-    ];
+    { size: 60, left: '3%',   delay: '0s',    duration: '12s' },
+    { size: 30, left: '8%',   delay: '0.4s',  duration: '9s'  },
+    { size: 80, left: '14%',  delay: '0.8s',  duration: '15s' },
+    { size: 25, left: '19%',  delay: '1.2s',  duration: '8s'  },
+    { size: 50, left: '24%',  delay: '0.3s',  duration: '11s' },
+    { size: 35, left: '29%',  delay: '1.6s',  duration: '10s' },
+    { size: 70, left: '34%',  delay: '0.9s',  duration: '14s' },
+    { size: 20, left: '39%',  delay: '2.0s',  duration: '7s'  },
+    { size: 45, left: '44%',  delay: '1.1s',  duration: '12s' },
+    { size: 90, left: '49%',  delay: '0.5s',  duration: '16s' },
+    { size: 28, left: '54%',  delay: '1.8s',  duration: '9s'  },
+    { size: 55, left: '59%',  delay: '0.7s',  duration: '13s' },
+    { size: 38, left: '64%',  delay: '1.4s',  duration: '10s' },
+    { size: 22, left: '69%',  delay: '2.2s',  duration: '8s'  },
+    { size: 65, left: '74%',  delay: '0.2s',  duration: '15s' },
+    { size: 32, left: '79%',  delay: '1.0s',  duration: '9s'  },
+    { size: 48, left: '84%',  delay: '1.7s',  duration: '12s' },
+    { size: 26, left: '89%',  delay: '0.6s',  duration: '8s'  },
+    { size: 58, left: '94%',  delay: '1.3s',  duration: '14s' },
+    { size: 34, left: '98%',  delay: '2.4s',  duration: '10s' },
+    { size: 42, left: '12%',  delay: '2.6s',  duration: '11s' },
+    { size: 36, left: '37%',  delay: '2.8s',  duration: '9s'  },
+    { size: 52, left: '62%',  delay: '3.0s',  duration: '13s' },
+    { size: 24, left: '87%',  delay: '3.2s',  duration: '7s'  },
+    { size: 46, left: '17%',  delay: '3.4s',  duration: '12s' },
+    { size: 68, left: '42%',  delay: '3.6s',  duration: '15s' },
+    { size: 29, left: '67%',  delay: '3.8s',  duration: '8s'  },
+    { size: 54, left: '92%',  delay: '4.0s',  duration: '14s' },
+    { size: 40, left: '2%',  delay: '0.5s', duration: '11s' },
+    { size: 55, left: '6%',  delay: '1.8s', duration: '13s' },
+    { size: 28, left: '10%', delay: '3.0s', duration: '9s'  },
+    { size: 65, left: '15%', delay: '0.9s', duration: '14s' },
+    { size: 22, left: '18%', delay: '2.5s', duration: '8s'  },
+    { size: 48, left: '22%', delay: '4.0s', duration: '12s' },
+    { size: 33, left: '26%', delay: '1.2s', duration: '10s' },
+    { size: 58, left: '30%', delay: '3.5s', duration: '15s' },
+    { size: 45, left: '86%', delay: '0.7s', duration: '12s' },
+    { size: 62, left: '91%', delay: '2.1s', duration: '14s' },
+    { size: 28, left: '95%', delay: '1.4s', duration: '9s'  },
+    { size: 52, left: '98%', delay: '3.3s', duration: '13s' },
+  ];
 
     return (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="pointer-events-none fixed inset-0 overflow-hidden">
       {bubbles.map((b, i) => (
         <div
           key={i}
@@ -34,7 +59,6 @@ export default function Bubbles() {
             animationDuration: b.duration,
           }}
         >
-          {/* Блик — как в мультике */}
           <span
             className="absolute rounded-full bg-white/70"
             style={{

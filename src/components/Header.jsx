@@ -45,7 +45,7 @@ export default function Header() {
                     key={to}
                     to={to}
                     className={({ isActive }) =>
-                        `px-4 py-1.5 rounded-full text-sm font-semibold transition-all 
+                        `px-4 py-1.5 rounded-full text-sm font-crusty transition-all 
                             ${isActive ? 'bg-yellow-400 text-[#3a1f0a]' : 'text-yellow-100 hover:bg-white/10'}`}>
                     {label}
                 </NavLink>

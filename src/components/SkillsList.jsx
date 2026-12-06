@@ -1,65 +1,87 @@
-import {useState, useEffect} from 'react'
-import Modal from 'react-modal'
-import './SkillsList.css'
+import Modal from 'react-modal';
+import { Hamburger, CupStraw, FrenchFries, HotDog, Bread, Cup, Boxes, BowlFood } from '@icon-monks/react';
+import './SkillsList.css';
+const iconMap = { Hamburger, CupStraw, FrenchFries, HotDog, Bread, Cup, Boxes, BowlFood };
 
+export default function ProductModal({ product, isOpen, onClose }) {
+    const IconComponent = product ? iconMap[product.icon] : null;
 
-const skillsData = [
-    {
-        id: 'frontend',
-        title: 'FRONTEND',
-        icon: 'FRONT',
-        description: 'Создаю красивые интерфейсы, анимации и формы.',
-        skills: ['React', 'JavaScript', 'HTML/CSS', 'Motion']
-    },
-    {
-        id: 'backend',
-        title: 'BACKEND',
-        icon: 'BACK',
-        description: 'Создаю работающие баззы данных, держу связь с фронтендом через API.',
-        skills: ['Python', 'Java', 'Spring', 'Flask', 'FASTAPI', 'PostgreSQL', 'Node.js', 'Redis']
-    }
-]
-
-
-export default function SkillsList() {
-    const [activeSkill, setActiveSkill] = useState(null)
     return (
-        <section className='skills-section'>
-            <h2>My Skills</h2>
-            <div className='skills-grid'>
-                {skillsData.map(skill => (
-                    <button
-                    key={skill.id}
-                    className="skill-card"
-                    onClick={() => setActiveSkill(skill)}>
-                        <span className="skill-icon">{skill.icon}</span>
-                        <h3>{skill.title}</h3>
-                    </button>
-                ))}
-            </div>
+        <Modal
+            isOpen={isOpen}
+            onRequestClose={onClose}
+            className="modal-content"
+            overlayClassName="modal-overlay"
+            contentLabel={product?.title || 'Dish'}
+        >
+            {product && (
+                <div className="p-6">
+                    <div className="flex justify-center mb-4">
+                        <div className="w-32 h-32 rounded-xl bg-krusty-wood/30 flex items-center justify-center">
+                            {IconComponent ? (
+                                <IconComponent size={80} color="#3a1f0a" weight="regular" />
+                            ) : (
+                                <span className="font-crusty text-6xl text-krusty-dark">
+                                    {product.title[0]}
+                                </span>
+                            )}
+                        </div>
+                    </div>
 
-                <Modal 
-                isOpen={activeSkill !== null}
-                onRequestClose={() => setActiveSkill(null)}
-                className="modal-content"
-                overlayClassName="modal-overlay"
-                contentLabel = {activeSkill?.title || 'Skill'}
-                >
-                {activeSkill && (
-                    <>
-                    <h2>{activeSkill.title}</h2>
-                    <p>{activeSkill.description}</p>
-                    <ul>
-                        {activeSkill.skills.map(item => (
-                            <li key={item}>{item}</li>
-                        ))}
-                    </ul>
-                    <button onClick = {() => setActiveSkill(null)}>Закрыть</button>
-                    </>
-                )}
+                    <h2 className="font-crusty text-3xl text-center text-krusty-dark dark:text-yellow-300">
+                        {product.title}
+                    </h2>
 
-                </Modal>
+                    <p className="text-center text-sm text-slate-500 dark:text-krusty-sand/70 mt-1">
+                        {product.category}
+                    </p>
 
-        </section>
-    )
+                    <p className="mt-4 text-slate-700 dark:text-krusty-sand">
+                        {product.description || 'Описание скоро появится...'}
+                    </p>
+
+                    {product.ingredients && (
+                        <div className="mt-4">
+                            <h4 className="font-semibold text-krusty-dark dark:text-krusty-sand">
+                                Compound:
+                            </h4>
+                            <ul className="list-disc list-inside text-slate-700 dark:text-krusty-sand">
+                                {product.ingredients.map(item => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {product.calories && (
+                        <p className="mt-3 text-sm text-slate-500 dark:text-krusty-sand/70">
+                            {product.calories} kilocalories
+                        </p>
+                    )}
+
+                    <div className="mt-6 flex items-center justify-between">
+                        <span className="font-bold text-2xl text-krusty-red">
+                            {product.price} $
+                        </span>
+                        <div className="flex gap-2">
+                            <button
+                                onClick={onClose}
+                                className="rounded-full bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600 text-krusty-dark dark:text-krusty-sand px-6 py-2 font-semibold transition-colors"
+                            >
+                                Close
+                            </button>
+                            <button
+                                onClick={() => {
+                                    onClose();
+                                }}
+                                className="rounded-full bg-krusty-red hover:bg-krusty-red-dark text-white px-6 py-2 font-semibold transition-colors"
+                            >
+                                BUY
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </Modal>
+    );
 }
